@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "revision": 0,
+  "notes": [
+    {
+      "title": "矩阵的标准乘法",
+      "category": "数学 / 线性代数 / 矩阵乘法",
+      "body": "若 $A$ 有 $m$ 行 $n$ 列，$B$ 有 $n$ 行 $p$ 列，则积 $C=AB$ 有 $m$ 行 $p$ 列。\n\n> **行乘列**：$C$ 的第 $i$ 行第 $j$ 列，是 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列的点积。\n\n$$\nC_{ij}=\\sum_{k=1}^{n} A_{ik} B_{kj}\n$$\n\n## 例题：算出整个结果矩阵\n\n$$\nA=\\begin{bmatrix}1&2&0\\\\-1&3&2\\end{bmatrix},\\qquad\nB=\\begin{bmatrix}2&1\\\\1&0\\\\3&-2\\end{bmatrix}\n$$\n\n先看形状：$A$ 是 $2\\times3$，$B$ 是 $3\\times2$。中间的 $3$ 相同，结果是 $2\\times2$。\n\n| 位置 | 行乘列 | 结果 |\n| --- | --- | ---: |\n| 左上 $C_{11}$ | $1\\cdot2+2\\cdot1+0\\cdot3$ | $4$ |\n| 右上 $C_{12}$ | $1\\cdot1+2\\cdot0+0\\cdot(-2)$ | $1$ |\n| 左下 $C_{21}$ | $(-1)\\cdot2+3\\cdot1+2\\cdot3$ | $7$ |\n| 右下 $C_{22}$ | $(-1)\\cdot1+3\\cdot0+2\\cdot(-2)$ | $-5$ |\n\n$$\nAB=\\begin{bmatrix}4&1\\\\7&-5\\end{bmatrix}\n$$\n\n**核对方法**：算 $C_{21}$ 时，先锁定 $A$ 的第 2 行 $(-1,3,2)$，再锁定 $B$ 的第 1 列 $(2,1,3)$。\n\n## 与哪些知识点有关\n\n- 计算时用到：[[点积]]\n- 需要满足：[[矩阵乘法的维度条件]]\n- 对应：[[线性变换的复合]]",
+      "id": "example-0",
+      "labels": [
+        "数学",
+        "线性代数",
+        "矩阵乘法"
+      ],
+      "tags": [],
+      "links": []
+    },
+    {
+      "title": "矩阵乘法的维度条件",
+      "category": "数学 / 线性代数 / 矩阵乘法",
+      "body": "计算 $AB$ 时，$A$ 的列数必须等于 $B$ 的行数。结果有 $A$ 的行数和 $B$ 的列数。\n\n$$\n(m\\times n)(n\\times p)\\longrightarrow m\\times p\n$$\n\n## 例题：交换顺序后还能乘吗？\n\n设 $A$ 是 $2\\times3$，$B$ 是 $3\\times4$。\n\n| 乘法 | 内侧维度 | 结论 |\n| --- | --- | --- |\n| $AB$ | $3$ 与 $3$ | 可以相乘，结果为 $2\\times4$ |\n| $BA$ | $4$ 与 $2$ | 无法相乘 |\n\n> 判断顺序：先写出矩阵的形状，再比较内侧两个数。能相乘时，把最外侧两数写成结果形状。",
+      "id": "example-1",
+      "labels": [
+        "数学",
+        "线性代数",
+        "矩阵乘法"
+      ],
+      "tags": [],
+      "links": []
+    },
+    {
+      "title": "点积",
+      "category": "数学 / 线性代数 / 向量运算",
+      "body": "把两个等长向量的对应分量相乘，再把乘积相加，得到一个标量。\n\n$$\n\\mathbf u\\cdot\\mathbf v=\\sum_{i=1}^{n}u_i v_i\n$$\n\n## 例题：算两个三维向量的点积\n\n若 $\\mathbf u=(2,-1,3)$，$\\mathbf v=(4,5,-2)$，则\n\n$$\n\\begin{aligned}\n\\mathbf u\\cdot\\mathbf v&=2\\cdot4+(-1)\\cdot5+3\\cdot(-2)\\\\\n&=8-5-6=-3.\n\\end{aligned}\n$$\n\n- 应用于：[[矩阵的标准乘法]]",
+      "id": "example-2",
+      "labels": [
+        "数学",
+        "线性代数",
+        "向量运算"
+      ],
+      "tags": [],
+      "links": []
+    },
+    {
+      "title": "线性变换的复合",
+      "category": "数学 / 线性代数 / 线性变换",
+      "body": "采用列向量约定，先施加 $B$ 再施加 $A$，写成 $A(B\\mathbf x)=(AB)\\mathbf x$。沿着表达式从右往左读，最靠近 $\\mathbf x$ 的矩阵先作用。\n\n## 例题：先缩放和先剪切有什么区别？\n\n$$\nA=\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix},\\quad\nB=\\begin{bmatrix}2&0\\\\0&1\\end{bmatrix},\\quad\n\\mathbf x=\\begin{bmatrix}1\\\\2\\end{bmatrix}\n$$\n\n$A$ 把纵坐标加到横坐标上，$B$ 把横坐标乘以 $2$。\n\n$$\n\\begin{aligned}\nA(B\\mathbf x)&=A\\begin{bmatrix}2\\\\2\\end{bmatrix}=\\begin{bmatrix}4\\\\2\\end{bmatrix},\\\\\nB(A\\mathbf x)&=B\\begin{bmatrix}3\\\\2\\end{bmatrix}=\\begin{bmatrix}6\\\\2\\end{bmatrix}.\n\\end{aligned}\n$$\n\n同一个点经过同样两种变换，执行顺序不同，结果也可能不同。\n\n- 确认可复合：[[矩阵乘法的维度条件]]",
+      "id": "example-3",
+      "labels": [
+        "数学",
+        "线性代数",
+        "线性变换"
+      ],
+      "tags": [],
+      "links": []
+    },
+    {
+      "title": "Fine-tuning 微调",
+      "category": "模型训练",
+      "tags": [
+        "训练",
+        "适配"
+      ],
+      "links": [
+        "LoRA",
+        "YOLO 迁移学习",
+        "RAG"
+      ],
+      "body": "# Fine-tuning 微调\n\n在预训练模型的基础上，使用特定任务的数据继续训练，让模型适应业务需求。\n\n## 关键区别\n- 全参数微调：更新所有可训练参数。\n- 部分参数微调：冻结部分网络，更新其余参数。\n- LoRA：冻结原权重，训练新增的低秩适配参数。\n\n## 适用场景\n稳定输出格式、提升任务执行能力、适应专业表达。知识频繁更新时，优先评估 RAG。",
+      "id": "example-4",
+      "labels": [
+        "人工智能",
+        "大语言模型",
+        "模型训练"
+      ]
+    },
+    {
+      "title": "LoRA",
+      "category": "模型训练",
+      "tags": [
+        "训练",
+        "适配"
+      ],
+      "links": [
+        "Fine-tuning 微调",
+        "冻结策略"
+      ],
+      "body": "# LoRA\n\nLoRA 是参数高效微调方法。冻结原模型的目标权重，使用低秩矩阵表示权重增量。\n\n## 核心理解\n- 微调是一类训练过程，LoRA 是其中的一种实现方式。\n- 仅冻结部分网络，并不会自动变成 LoRA。\n- 普通 YOLO 训练不会默认启用 LoRA。\n\nQLoRA 在量化基础模型的同时训练 LoRA 参数，进一步节省显存。",
+      "id": "example-5",
+      "labels": [
+        "人工智能",
+        "大语言模型",
+        "模型训练"
+      ]
+    },
+    {
+      "title": "YOLO 迁移学习",
+      "category": "计算机视觉",
+      "tags": [
+        "训练",
+        "检测"
+      ],
+      "links": [
+        "Fine-tuning 微调",
+        "Backbone / Neck / Head",
+        "冻结策略"
+      ],
+      "body": "# YOLO 迁移学习\n\n加载预训练权重，再使用自己的标注图片继续训练，通常属于微调。\n\n## 三种情况\n- 自动标注图片：属于数据准备。\n- 从预训练权重继续训练：属于微调。\n- 随机初始化训练：属于从头训练。\n\n通常先用全模型微调建立基线，再根据验证集表现比较冻结策略。",
+      "id": "example-6",
+      "labels": [
+        "人工智能",
+        "计算机视觉",
+        "目标检测"
+      ]
+    },
+    {
+      "title": "Backbone / Neck / Head",
+      "category": "计算机视觉",
+      "tags": [
+        "检测",
+        "结构"
+      ],
+      "links": [
+        "YOLO 迁移学习",
+        "冻结策略"
+      ],
+      "body": "# Backbone / Neck / Head\n\n## 主干 Backbone\n提取纹理、轮廓、形状等特征。\n\n## 颈部 Neck\n融合不同尺度的特征，帮助处理大小目标。\n\n## 检测头 Head\n预测类别与边界框等信息。\n\n模型配置里的 head 区域可能同时包含颈部和最终预测模块，需要结合具体结构确认。",
+      "id": "example-7",
+      "labels": [
+        "人工智能",
+        "计算机视觉",
+        "目标检测"
+      ]
+    },
+    {
+      "title": "冻结策略",
+      "category": "计算机视觉",
+      "tags": [
+        "训练",
+        "检测"
+      ],
+      "links": [
+        "YOLO 迁移学习",
+        "LoRA"
+      ],
+      "body": "# 冻结策略\n\n普通 YOLO 微调通常训练主干、颈部和检测头。\n\n## 可比较的方案\n- 全模型微调：常用起点。\n- 冻结主干：训练颈部与检测头。\n- 仅训练检测头：快速基线。\n- 分阶段解冻：先适配输出，再适配特征。\n\n单独冻结颈部通常不是首选。冻结参数与冻结 BatchNorm 统计量也不是同一件事。",
+      "id": "example-8",
+      "labels": [
+        "人工智能",
+        "计算机视觉",
+        "目标检测"
+      ]
+    },
+    {
+      "title": "ReAct",
+      "category": "Agent 系统",
+      "tags": [
+        "决策",
+        "工具"
+      ],
+      "links": [
+        "Tool Calling",
+        "Plan-and-Execute"
+      ],
+      "body": "# ReAct\n\n交替进行判断、行动和观察，根据工具结果决定下一步。\n\n## 执行循环\n判断下一步 → 调用工具 → 观察结果 → 继续或结束。\n\n适合步骤无法预先确定的调查任务。需要步数上限、预算和明确的结束条件。",
+      "id": "example-9",
+      "labels": [
+        "人工智能",
+        "Agent 系统",
+        "规划与工具"
+      ]
+    },
+    {
+      "title": "Plan-and-Execute",
+      "category": "Agent 系统",
+      "tags": [
+        "决策",
+        "协作"
+      ],
+      "links": [
+        "ReAct",
+        "多 Agent 协作"
+      ],
+      "body": "# Plan-and-Execute\n\n先将目标分解为计划，再执行、检查并根据结果重新规划。\n\n## 与 ReAct 组合\n外层管理整个任务，内层使用 ReAct 调查某个具体问题。\n\n真正的实现需要步骤状态、失败处理与重规划，不能只生成一段编号清单。",
+      "id": "example-10",
+      "labels": [
+        "人工智能",
+        "Agent 系统",
+        "规划与工具"
+      ]
+    },
+    {
+      "title": "多 Agent 协作",
+      "category": "Agent 系统",
+      "tags": [
+        "协作"
+      ],
+      "links": [
+        "Plan-and-Execute",
+        "Tool Calling"
+      ],
+      "body": "# 多 Agent 协作\n\n多个 Agent 使用不同职责、上下文或工具权限共同完成任务。\n\n## 常见模式\n- 主管分工\n- 顺序流水线\n- 并行调查\n- 生成与审查\n\n价值来自合理分工。通信成本和错误传播也会随协作复杂度增加。",
+      "id": "example-11",
+      "labels": [
+        "人工智能",
+        "Agent 系统",
+        "规划与工具"
+      ]
+    },
+    {
+      "title": "Tool Calling",
+      "category": "Agent 系统",
+      "tags": [
+        "工具",
+        "协议"
+      ],
+      "links": [
+        "MCP",
+        "ReAct"
+      ],
+      "body": "# Tool Calling\n\n模型按照工具定义提出结构化调用请求，由应用校验并执行。\n\n## 调用流程\n模型提出调用 → 应用校验参数和权限 → 执行 → 返回结果。\n\n模型通常不直接执行函数。Tool Calling 本身也不等于完整的 Agent。",
+      "id": "example-12",
+      "labels": [
+        "人工智能",
+        "Agent 系统",
+        "规划与工具"
+      ]
+    },
+    {
+      "title": "MCP",
+      "category": "Agent 系统",
+      "tags": [
+        "协议",
+        "工具"
+      ],
+      "links": [
+        "Tool Calling",
+        "RAG"
+      ],
+      "body": "# MCP\n\nModel Context Protocol，模型上下文协议。为应用连接外部工具、资源和提示模板提供统一协议。\n\n## 基本结构\nAI 应用 Host → MCP Client → MCP Server → 业务系统。\n\nTool Calling 解决模型如何提出调用；MCP 解决应用如何发现和访问外部能力。权限和业务校验仍由系统落实。",
+      "id": "example-13",
+      "labels": [
+        "人工智能",
+        "Agent 系统",
+        "规划与工具"
+      ]
+    },
+    {
+      "title": "RAG",
+      "category": "知识工程",
+      "tags": [
+        "检索",
+        "知识"
+      ],
+      "links": [
+        "Fine-tuning 微调",
+        "知识图谱",
+        "MCP"
+      ],
+      "body": "# RAG\n\n检索增强生成：回答前检索相关资料，再把资料提供给模型。\n\n## 适用场景\n企业文档、频繁变化的知识，以及需要提供来源的问答。\n\n可以与微调组合：微调改善任务执行方式，RAG 提供回答所需资料。",
+      "id": "example-14",
+      "labels": [
+        "人工智能",
+        "知识工程",
+        "检索与表示"
+      ]
+    },
+    {
+      "title": "知识图谱",
+      "category": "知识工程",
+      "tags": [
+        "知识",
+        "检索"
+      ],
+      "links": [
+        "RAG",
+        "Tool Calling"
+      ],
+      "body": "# 知识图谱\n\n使用实体与关系组织知识，例如：\n\n（输送机A，存在故障，轴承磨损）\n（轴承磨损，表现为，异响）\n\n## 在本样例中的映射\n- 星球：一个主题，展开后可阅读主题下的知识点。\n- 目录：从学科到知识点的分类路径。\n- 实线：显式知识链接。\n- 虚线：共享标签生成的关联。\n\n这些连线记录笔记之间的关系。",
+      "id": "example-15",
+      "labels": [
+        "人工智能",
+        "知识工程",
+        "检索与表示"
+      ]
+    }
+  ],
+  "sharedNoteIds": []
+}
